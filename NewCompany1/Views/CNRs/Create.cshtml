@@ -1,0 +1,187 @@
+﻿@model NewCompany1.Models.CNR
+
+
+@{
+    ViewBag.Title = "Create";
+}
+<div>
+
+    <h4>Company Registration Form</h4>
+
+
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <table>
+            <thead>
+                <tr>
+                    <th>
+                        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                        @Html.LabelFor(model => model.CompanyName, htmlAttributes: new { @class = "control-label col-md-2" })
+                    </th>
+                    <th> @Html.LabelFor(model => model.CompanyRegistrationNo, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+
+                        @Html.EditorFor(model => model.CompanyName, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.CompanyName, "", new { @class = "text-danger" })
+                    </td>
+
+
+
+                    <td>
+
+                        @Html.EditorFor(model => model.CompanyRegistrationNo, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.CompanyRegistrationNo, "", new { @class = "text-danger" })
+                    </td>
+                </tr>
+                </table>
+        
+
+        
+            <h5>Company Addresses</h5>
+            <table>
+                <thead>
+                    <tr>
+                        <th>
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.LabelFor(model => model.Type, htmlAttributes: new { @class = "control-label col-md-2" })
+                        </th>
+                        <th> @Html.LabelFor(model => model.HouseNo, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.Street, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.Landmark, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.City, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.State, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.Country, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.zipcode, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            @Html.EditorFor(model => model.Type, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Type, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.HouseNo, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.HouseNo, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.Street, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Street, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.Landmark, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Landmark, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.City, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.City, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.State, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.State, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.Country, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Country, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.zipcode, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.zipcode, "", new { @class = "text-danger" })
+                        </td>
+                        <td>@Html.ActionLink("RemoveAdress", "Index", "CNRs", null, new { @class = "btn btn-primary", style = "background-color:red" })</td>
+                    </tr>
+
+                </tbody>
+                <tr>
+                    <td>@Html.ActionLink("AddAnotherAddress", "Create", "CNRs", null, new { @class = "btn btn-primary", Style = "background-color:blue" })</td>
+
+                </tr>
+            </table>
+   
+
+        <h5>HR Details</h5>
+            <table>
+                <thead>
+                    <tr>
+                        <th> @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.MiddleName, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.MiddleName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.MiddleName, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
+                        </td>
+                    </tr>
+                </tbody>
+                <thead>
+                    <tr>
+                        <th> @Html.LabelFor(model => model.UserName, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.Gender, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                        <th> @Html.LabelFor(model => model.DateOfBirth, htmlAttributes: new { @class = "control-label col-md-2" })</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>
+                            @Html.EditorFor(model => model.UserName, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.UserName, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.Gender, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.Gender, "", new { @class = "text-danger" })
+                        </td>
+                        <td>
+                            @Html.EditorFor(model => model.DateOfBirth, new { htmlAttributes = new { @class = "form-control" } })
+                            @Html.ValidationMessageFor(model => model.DateOfBirth, "", new { @class = "text-danger" })
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        
+            
+                <tr>
+                    <td>
+                        @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" }): @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                        @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+                    </td>
+                   </tr>
+
+                <table>
+                    <tr>
+                        <td> @Html.ActionLink("Remove", "Index", null, new { @class = "btn btn-primary", style = "background-color:red" })</td>
+                    </tr>
+
+
+                    <tr><td>@Html.ActionLink("AddAnotherEmail", "Index", null, new { @class = "btn btn-primary", style = "background-color:blue" })</td></tr>
+                </table>
+
+    }
+    <div class="col-md-offset-2 col-md-10">
+        <input type="submit" value="Create" class="btn btn-default" />
+    </div>
+    <div>
+        @Html.ActionLink("Back to List", "Index")
+    </div>
+</div>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
